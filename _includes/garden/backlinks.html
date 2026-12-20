@@ -1,0 +1,11 @@
+{%- assign note = include.note | default: page -%}
+{%- if note.backlinks and note.backlinks.size > 0 -%}
+<section class="note-backlinks" aria-labelledby="linked-from">
+    <h2 id="linked-from">linked from</h2>
+    <ul>
+        {%- for link in note.backlinks %}
+        <li><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>
+        {%- endfor %}
+    </ul>
+</section>
+{%- endif -%}

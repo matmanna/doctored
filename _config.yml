@@ -40,6 +40,7 @@ related_by: tags categories
 related_template: post-card.html
 
 garden:
+  wikilinks_in: [notes, posts]
   tagline: A Jekyll theme for digital gardens that stay light.
   theme: system
   now:
@@ -65,10 +66,17 @@ defaults:
     values: { layout: garden-entry }
   - scope: { path: "", type: projects }
     values: { layout: garden-entry }
+  - scope: { path: "", type: notes }
+    values: { layout: note }
+  - scope: { path: "_pages/notes.html" }
+    values: { layout: garden-list, list: notes }
 
 collections:
   projects:
     output: true
+  notes:
+    output: true
+    permalink: /notes/:slug/
   pages:
     permalink: /:title/
     output: true

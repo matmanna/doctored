@@ -1,0 +1,32 @@
+<style>
+    .wikilink.missing {
+        opacity: 0.7;
+        text-decoration: underline dotted;
+        text-underline-offset: 3px;
+        cursor: help;
+    }
+
+    .wikilink.missing::after {
+        content: "?";
+        font-size: 0.7em;
+        vertical-align: super;
+        margin-left: 1px;
+    }
+
+    .note-meta {
+        font-size: 0.875em;
+        opacity: 0.75;
+        margin-top: 0;
+    }
+
+    .note-backlinks {
+        margin-top: 3rem;
+        padding-top: 1rem;
+        border-top: 2px dotted currentColor;
+    }
+
+    .note-backlinks h2 {
+        font-size: 1em;
+        margin-top: 0;
+    }
+</style>

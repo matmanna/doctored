@@ -1,0 +1,4 @@
+{%- assign note = include.note | default: page -%}
+{%- if note.tended -%}
+<p class="note-meta">tended <time datetime="{{ note.tended | date_to_xmlschema }}">{{ note.tended | date: "%B %-d, %Y" }}</time></p>
+{%- endif -%}
