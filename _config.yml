@@ -92,6 +92,7 @@ exclude:
 - bin
 - node_modules
 - package-lock.json
+- packages
 - tailwind.config.js
 - .github
 
