@@ -76,6 +76,9 @@
 
   .g-prose small { display: block; margin: .35em 0 .5em; padding-left: .75rem; border-left: 2px solid var(--rule); font-size: .85rem; line-height: 1.5; color: var(--soft); }
   @media (min-width: 1360px) { .g-prose small { float: right; clear: right; width: 15rem; margin: .2em -17.5rem .5em 0; } }
+  .wikilink.missing { color: var(--faint); text-decoration: underline dotted 1.5px var(--faint); text-underline-offset: .24em; cursor: help; }
+  .wikilink.missing::after { content: "?"; font-size: .7em; vertical-align: super; margin-left: 1px; }
+  .note-meta { font-size: .92rem; color: var(--faint); }
   .note-backlinks { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
   .note-backlinks h2 { font-size: 1.05rem; color: var(--ink); margin-bottom: .4rem; }
   .note-backlinks ul { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
