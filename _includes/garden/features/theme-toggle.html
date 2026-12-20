@@ -1,0 +1,17 @@
+<button class="g-theme" type="button" aria-label="Color theme">theme</button>
+<script>
+  (function () {
+    var b = document.currentScript.previousElementSibling, order = ["system", "light", "dark", "mocha", "invert"];
+    function show(t) { b.textContent = t; }
+    show(gardenTheme());
+    b.addEventListener("click", function () {
+      var t = order[(order.indexOf(gardenTheme()) + 1) % order.length];
+      localStorage.theme = t;
+      show(gardenTheme(t));
+    });
+  })();
+</script>
+<style>
+  .g-theme { font: inherit; font-size: .9rem; color: var(--soft); background: var(--chip); border: 0; box-shadow: inset 0 0 0 1px var(--chip-edge); border-radius: 4px; padding: .2rem .55rem; cursor: pointer; }
+  .g-theme:hover { color: var(--ink); }
+</style>

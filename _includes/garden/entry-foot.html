@@ -1,0 +1,7 @@
+{%- if page.backlinks.size > 0 %}{% include garden/backlinks.html %}{% endif -%}
+{%- if page.previous or page.next -%}
+<nav class="g-pn" aria-label="More">
+  {%- if page.previous %}<a rel="prev" href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% endif -%}
+  {%- if page.next %}<a rel="next" href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif -%}
+</nav>
+{%- endif -%}

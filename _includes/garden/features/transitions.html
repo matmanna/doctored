@@ -1,0 +1,7 @@
+<style>
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: .35s; animation-timing-function: var(--out); }
+  .g-bar, .g-side { view-transition-name: var(--vt, none); }
+  .g-bar { --vt: g-bar; }
+  .g-side { --vt: g-side; }
+</style>

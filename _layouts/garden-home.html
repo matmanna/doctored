@@ -1,0 +1,7 @@
+---
+layout: garden
+---
+{%- if content != "" -%}<div class="g-prose g-intro">{{ content }}</div>{%- endif -%}
+{%- if site.garden.features.heatmap %}{% include garden/features/heatmap.html %}{% endif -%}
+{% include garden/featured.html %}
+{% include garden/log.html %}

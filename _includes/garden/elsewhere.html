@@ -1,0 +1,7 @@
+{%- assign links = site.garden.elsewhere | default: site.data.foot.socials -%}
+{%- if links.size > 0 -%}
+<section class="g-else" id="contact" aria-label="Elsewhere">
+  <h2 class="g-k">elsewhere</h2>
+  <ul>{% for l in links %}<li><a href="{{ l.url }}" rel="me">{{ l.title }}</a></li>{% endfor %}</ul>
+</section>
+{%- endif -%}

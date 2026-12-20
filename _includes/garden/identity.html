@@ -1,0 +1,6 @@
+<div class="g-id" id="about">
+  {%- if page.url != "/" %}<a class="g-home" href="{{ '/' | relative_url }}">&larr; home</a>{% endif -%}
+  {%- if site.garden.avatar %}<img class="g-avatar" src="{{ site.garden.avatar | relative_url }}" alt="" width="72" height="72">{% endif %}
+  <p class="g-name">{{ site.garden.name | default: site.title }}</p>
+  <p class="g-tag">{{ site.garden.tagline | default: site.description }}</p>
+</div>

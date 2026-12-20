@@ -22,6 +22,7 @@ plugins:
   - jekyll-git
   - jekyll-seo-tag
   - jekyll/tagging
+  - jekyll-theme-doctored
 
 feed:
   icon: /assets/images/favicon.png
@@ -37,6 +38,33 @@ tag_feed_dir: tag
 related_from: posts projects
 related_by: tags categories
 related_template: post-card.html
+
+garden:
+  tagline: A Jekyll theme for digital gardens that stay light.
+  theme: system
+  now:
+    - planting a new garden layout
+    - writing upgrade notes for the classic one
+  features:
+    theme_toggle: true
+    popovers: true
+    transitions: true
+    corner: false
+    heatmap: false
+
+defaults:
+  - scope: { path: "", type: pages }
+    values: { layout: garden-entry }
+  - scope: { path: "_pages/index.md" }
+    values: { layout: garden-home }
+  - scope: { path: "_pages/blog.html" }
+    values: { layout: garden-list, list: posts }
+  - scope: { path: "_pages/projects.html" }
+    values: { layout: garden-list, list: projects }
+  - scope: { path: "", type: posts }
+    values: { layout: garden-entry }
+  - scope: { path: "", type: projects }
+    values: { layout: garden-entry }
 
 collections:
   projects:

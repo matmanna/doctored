@@ -1,0 +1,10 @@
+<header class="g-hero">
+  <h1{% if site.garden.features.transitions %} style="view-transition-name:t-{{ page.url | slugify }}"{% endif %}>{{ page.title }}</h1>
+  {%- if page.description %}<p class="g-say">{{ page.description }}</p>{% endif %}
+  <p class="g-meta">
+    {%- if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>{% endif -%}
+    {%- if page.tended %} &middot; tended <time datetime="{{ page.tended | date_to_xmlschema }}">{{ page.tended | date: "%b %-d, %Y" }}</time>{% endif -%}
+    {%- for t in page.tags %}{% assign ts = t | slugify %} &middot; <a href="{{ '/tag/' | append: ts | append: '/' | relative_url }}">#{{ t }}</a>{% endfor -%}
+  </p>
+  {%- if page.links.size > 0 -%}<p class="g-pills">{% for l in page.links %}<a href="{{ l.url }}">{{ l.title }}</a>{% endfor %}</p>{%- endif -%}
+</header>

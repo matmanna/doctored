@@ -1,0 +1,5 @@
+{%- assign h = site.garden.features.heatmap -%}
+{%- if h.src -%}
+<a class="g-heat" href="{{ h.href | default: h.src }}"><img src="{{ h.src }}" alt="{{ h.alt | default: 'contribution activity' }}" loading="lazy" decoding="async"{% if h.width %} width="{{ h.width }}" height="{{ h.height }}"{% endif %}></a>
+<style>.g-heat img { display: block; max-width: 100%; height: auto; } .g-body .g-heat { text-decoration-line: none; }</style>
+{%- endif -%}

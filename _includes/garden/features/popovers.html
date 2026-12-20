@@ -1,0 +1,19 @@
+<figure class="g-pv" hidden><img alt=""></figure>
+<style>
+  .g-pv { position: fixed; z-index: 6; width: 16rem; margin: 0; padding: .4rem; border-radius: var(--radius); background: var(--well); box-shadow: 0 18px 44px rgb(0 0 0 / .3); pointer-events: none; }
+  .g-pv img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(var(--radius) - 2px); }
+</style>
+<script>
+  (function () {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var pv = document.querySelector(".g-pv"), img = pv.firstChild;
+    document.querySelectorAll(".g-row[data-preview]").forEach(function (row) {
+      row.addEventListener("pointerenter", function () { img.src = row.dataset.preview; pv.hidden = false; });
+      row.addEventListener("pointerleave", function () { pv.hidden = true; });
+      row.addEventListener("pointermove", function (e) {
+        var x = Math.min(e.clientX + 18, innerWidth - pv.offsetWidth - 8), y = Math.min(e.clientY + 18, innerHeight - pv.offsetHeight - 8);
+        pv.style.left = x + "px"; pv.style.top = y + "px";
+      });
+    });
+  })();
+</script>

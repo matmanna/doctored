@@ -1,5 +1,4 @@
 ---
-layout: page
 title: Welcome to my Theme
 description: The home page for the Doctored blog theme.
 permalink: /
@@ -38,6 +37,7 @@ Right here, of course! But it can also be on your website: Instructions coming s
 
 The version of the site you're viewing now was built on {{ site.git.last_commit.commit_date }}
 
+{% unless page.layout == "garden-home" %}
 ## Recent Projects
 
 <ul class="projects-width-breakout px-0 flex mt-3 flex-col gap-3 not-prose">
@@ -54,6 +54,8 @@ The version of the site you're viewing now was built on {{ site.git.last_commit.
  {% include post-card.html entry=post kind='post' %}
  {% endfor %}
 </ul>
+
+{% endunless %}
 
 - **For a full list of features, see [/about]({{ '/about' | relative_url }}).**
 - **For code, usage instructions, and (limited) docs, see [:github]({{ site.github }}).**

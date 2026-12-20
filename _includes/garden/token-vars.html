@@ -1,0 +1,7 @@
+{%- assign T = site.data.tokens -%}{%- assign ramp = T.ramps[site.color] | default: T.ramps.stone -%}{%- assign name = include.preset -%}
+{%- for pair in T.presets[name] -%}
+{%- assign k = pair[0] -%}
+{%- assign v = site.tokens[name][k] | default: site.tokens[k] | default: pair[1] -%}
+{%- assign s = v | append: "" -%}{%- assign n = v | plus: 0 -%}{%- assign parts = s | split: " " -%}
+--{{ k }}:{%- if n > 0 -%}{{ ramp[n] }}{%- elsif parts[0] == "mix" -%}{%- assign a = parts[1] | plus: 0 -%}{%- assign b = parts[2] | plus: 0 -%}color-mix(in oklab,{{ ramp[a] }},{{ ramp[b] }}){%- else -%}{{ s }}{%- endif -%};
+{%- endfor -%}

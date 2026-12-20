@@ -1,0 +1,7 @@
+{%- assign d = include.doc -%}{%- assign img = d.card_image | default: d.image -%}
+<li class="g-row"{% if img and site.garden.features.popovers %} data-preview="{{ img | relative_url }}"{% endif %}>
+  <time datetime="{{ d.garden_date | date_to_xmlschema }}">{{ d.garden_date | date: "%b %Y" }}</time>
+  <a href="{{ d.url | relative_url }}"{% if site.garden.features.transitions %} style="view-transition-name:t-{{ d.url | slugify }}"{% endif %}>{{ d.title }}</a>
+  {%- if d.description %}<span class="g-desc">{{ d.description }}</span>{% endif -%}
+  {%- if include.kind %}<span class="g-kind">{{ d.collection | replace: "posts", "post" | replace: "projects", "project" | replace: "notes", "note" }}</span>{% endif -%}
+</li>

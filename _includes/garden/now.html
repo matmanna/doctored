@@ -1,0 +1,7 @@
+{%- assign items = site.garden.now -%}
+{%- if items.size > 0 -%}
+<section class="g-now" aria-label="Now">
+  <h2 class="g-k">now</h2>
+  <ul>{% for item in items %}<li>{{ item | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ul>
+</section>
+{%- endif -%}
