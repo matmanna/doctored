@@ -1,0 +1,10 @@
+---
+layout: garden
+---
+<header class="g-hero">
+  <h1>{{ page.title }}</h1>
+  {%- if page.description %}<p class="g-say">{{ page.description }}</p>{% endif -%}
+</header>
+{%- assign name = page.list | default: "posts" -%}
+{%- assign docs = site[name] | sort: "garden_date" | reverse -%}
+{% include garden/list.html docs=docs %}

@@ -1,0 +1,19 @@
+{%- assign picks = site.documents | where: "featured", true | sort: "garden_date" | reverse -%}
+{%- if picks.size > 0 -%}
+<section class="g-featured" aria-labelledby="g-featured-h">
+  <h2 class="g-k" id="g-featured-h">{{ site.garden.featured_title | default: "featured" }}</h2>
+  <ul class="g-cards">
+    {%- for d in picks limit: 6 -%}
+    {%- assign img = d.card_image | default: d.image -%}
+    <li class="g-card">
+      {%- if img %}<img src="{{ img | relative_url }}" alt="" loading="lazy" decoding="async">{% endif %}
+      <div>
+        <h3><a href="{{ d.url | relative_url }}"{% if site.garden.features.transitions %} style="view-transition-name:t-{{ d.url | slugify }}"{% endif %}>{{ d.title }}</a></h3>
+        {%- if d.description %}<p>{{ d.description }}</p>{% endif -%}
+        {%- if d.links.size > 0 -%}<p class="g-pills">{% for l in d.links limit: 3 %}<a href="{{ l.url }}">{{ l.title }}</a>{% endfor %}</p>{%- endif -%}
+      </div>
+    </li>
+    {%- endfor -%}
+  </ul>
+</section>
+{%- endif -%}

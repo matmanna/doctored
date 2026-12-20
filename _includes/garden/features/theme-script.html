@@ -1,0 +1,12 @@
+<script>
+  function gardenTheme(t) {
+    var c = document.documentElement.classList;
+    t = t || localStorage.theme || "{{ include.start }}";
+    c.toggle("light", t === "light");
+    c.toggle("dark", t === "dark" || t === "mocha");
+    c.toggle("mocha", t === "mocha");
+    c.toggle("inverted", t === "invert");
+    return t;
+  }
+  gardenTheme();
+</script>

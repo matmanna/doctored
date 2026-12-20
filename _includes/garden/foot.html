@@ -1,0 +1,3 @@
+<footer class="g-foot">
+  <p>{{ site.garden.name | default: site.title }}{% if site.feed or site.plugins contains "jekyll-feed" %} &middot; <a href="{{ '/feed.xml' | relative_url }}">rss</a>{% endif %} &middot; built {{ site.time | date: "%b %-d, %Y" }} with <a href="https://github.com/matmanna/doctored">doctored</a></p>
+</footer>

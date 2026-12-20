@@ -1,0 +1,14 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | strip_html }} | {% endif %}{{ site.title }}</title>
+  {%- assign f = site.garden.features -%}
+  {%- assign start = site.garden.theme | default: "system" -%}
+  {%- if f.theme_toggle %}{% include garden/features/theme-script.html start=start %}{% endif %}
+  {% if start == "system" %}{% include garden/tokens.html system=true %}{% else %}{% include garden/tokens.html %}{% endif %}
+  {% include garden/styles.html %}
+  {%- if f.transitions %}{% include garden/features/transitions.html %}{% endif %}
+  <link rel="icon" href="{{ site.garden.favicon | default: '/assets/images/favicon.png' | relative_url }}">
+  {%- if site.analytics %}{% include analytics.html %}{% endif %}
+  {% seo %}
+</head>

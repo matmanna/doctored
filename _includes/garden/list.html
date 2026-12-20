@@ -1,0 +1,8 @@
+{%- assign year = "" -%}
+<ol class="g-log">
+{%- for d in include.docs -%}
+  {%- assign y = d.garden_date | date: "%Y" -%}
+  {%- if y != year -%}{%- assign year = y -%}<li class="g-year" aria-hidden="true">{{ y }}</li>{%- endif -%}
+  {% include garden/row.html doc=d kind=include.kind %}
+{%- endfor -%}
+</ol>

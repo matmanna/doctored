@@ -1,0 +1,10 @@
+<nav class="g-bar" aria-label="Site">
+  <a class="g-brand" href="{{ '/' | relative_url }}">{{ site.garden.name | default: site.title }}</a>
+  <div class="g-links">
+    {%- for entry in site.data.nav.pages -%}
+    {%- assign u = entry.url | relative_url -%}
+    <a href="{{ u }}"{% if page.url == u or page.url == u | append: "/" %} aria-current="page"{% endif %}>/{{ entry.title }}</a>
+    {%- endfor -%}
+    {%- if site.garden.features.theme_toggle %}{% include garden/features/theme-toggle.html %}{% endif -%}
+  </div>
+</nav>

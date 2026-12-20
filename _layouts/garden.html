@@ -1,0 +1,17 @@
+---
+---
+{%- assign start = site.garden.theme | default: "system" -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}"{% if start == "mocha" %} class="dark mocha"{% elsif start == "dark" %} class="dark"{% endif %}>
+{% include garden/head.html %}
+<body class="g-body">
+  <a class="g-skip" href="#main">skip to content</a>
+  <div class="g{% if page.layout == "garden-home" %} g-at-home{% endif %}">
+    {% include garden/bar.html %}
+    <aside class="g-side">{% include garden/sidebar.html %}</aside>
+    <main class="g-main" id="main">{{ content }}</main>
+  </div>
+  {% include garden/foot.html %}
+  {% include garden/features.html %}
+</body>
+</html>

@@ -1,5 +1,4 @@
 ---
-layout: page
 title: About
 description: What Doctored is and why it exists.
 footnotes: false

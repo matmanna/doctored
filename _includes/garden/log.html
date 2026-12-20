@@ -1,0 +1,10 @@
+{%- assign names = site.garden.log | default: "posts,projects,notes" | split: "," -%}
+{%- assign all = "" | split: "" -%}
+{%- for n in names -%}{%- assign c = n | strip -%}{%- if site[c] -%}{%- assign all = all | concat: site[c] -%}{%- endif -%}{%- endfor -%}
+{%- assign all = all | sort: "garden_date" | reverse -%}
+{%- if all.size > 0 -%}
+<section class="g-section" aria-labelledby="g-log-h">
+  <h2 class="g-k" id="g-log-h">{{ site.garden.log_title | default: "everything" }}</h2>
+  {% include garden/list.html docs=all kind=true %}
+</section>
+{%- endif -%}

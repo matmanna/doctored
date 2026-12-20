@@ -1,0 +1,10 @@
+{%- assign T = site.data.tokens -%}
+<style>:root{color-scheme:light;
+{%- for pair in T.shared -%}{%- assign k = pair[0] -%}--{{ k }}:{{ site.tokens[k] | default: pair[1] }};{%- endfor -%}
+{% include garden/token-vars.html preset="light" %}}
+{%- if include.system %}@media (prefers-color-scheme:dark){:root:not(.light){color-scheme:dark;{% include garden/token-vars.html preset="dark" %}}}{% endif -%}
+{%- for preset in T.presets -%}{%- assign pname = preset[0] -%}{%- unless pname == "light" -%}
+html.{{ pname }}{color-scheme:dark;{% include garden/token-vars.html preset=pname %}}
+{%- endunless -%}{%- endfor -%}
+html.inverted{filter:invert(1) hue-rotate(180deg)}html.inverted :is(img,video,picture,canvas,iframe,svg[role=img]){filter:invert(1) hue-rotate(180deg)}
+</style>

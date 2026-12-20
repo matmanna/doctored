@@ -1,0 +1,36 @@
+{
+  "name": "doctored-compress",
+  "version": "0.4.0",
+  "description": "post-build compressor, weight budget check and regression harness for jekyll-theme-doctored sites",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matmanna/doctored.git",
+    "directory": "packages/compress"
+  },
+  "type": "commonjs",
+  "main": "lib/index.js",
+  "bin": {
+    "doctored-compress": "bin/doctored-compress.js",
+    "doctored-regress": "bin/doctored-regress.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node scripts/check-version.js && node test/smoke.js"
+  },
+  "dependencies": {
+    "domutils": "^3.2.2",
+    "esbuild": "^0.25.12",
+    "htmlparser2": "^9.1.0",
+    "lightningcss": "^1.32.0",
+    "postcss": "^8.5.13",
+    "postcss-selector-parser": "^6.1.2"
+  }
+}

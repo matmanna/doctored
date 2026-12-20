@@ -1,0 +1,11 @@
+# Builds the demo with the classic layouts:
+#   bundle exec jekyll build --config _config.yml,_config.classic.yml
+defaults:
+  - scope: { path: "", type: pages }
+    values: { layout: page }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "", type: notes }
+    values: { layout: note }
