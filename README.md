@@ -25,6 +25,11 @@ Made using Jekyll and Tailwind following the [Tonic](https://tonic.hackclub.com)
 - RSS feed & sitemap
 - Responsive nav, footer sections
 
+## Garden layout (0.4)
+
+- a sidebar layout for digital gardens on design tokens, with notes that link to each other: see [docs/garden.md](docs/garden.md).
+- upgrading from 0.3: see [UPGRADING.md](UPGRADING.md). the classic layouts are unchanged.
+
 ## Demo Images:
 
 | <img width="1919" height="1020" alt="image" src="https://github.com/user-attachments/assets/a130fd59-c673-4f4a-a676-3fd0bfb2473b" /> | <img width="1914" height="1018" alt="image" src="https://github.com/user-attachments/assets/2eeb6c33-fe38-46a4-8d54-c1fad985ed3b" /> |
